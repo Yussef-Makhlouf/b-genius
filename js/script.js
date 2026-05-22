@@ -86,7 +86,7 @@ const i18n = {
     f_dob: 'Date of Birth',
     f_nationality: 'Nationality', ph_nationality: 'e.g. Kuwaiti',
     f_interested: 'Interested in', ph_monthly: 'Monthly package',
-    ph_summer: 'Summer camp', ph_individual: 'Individual sessions',
+    ph_summer: 'Summer camp', ph_individual: 'Individual development sessions ',
     ph_workshops: 'Workshops', ph_english: 'Language and communication skills programs',
     f_message: 'Message', ph_message_ph: 'Write your message here...',
     terms_text: 'I agree to the Terms & Conditions and Privacy Policy of B-Genius Academy. I confirm that all information provided is accurate.',
@@ -105,6 +105,18 @@ const i18n = {
     toast_submitting: 'Submitting registration…',
     toast_submitted: 'Registration submitted successfully!',
     footer_links: 'Quick Links',
+    gallery_label: '✦ Gallery',
+    gallery_h2a: 'See Learning',
+    gallery_h2b: 'In Motion',
+    gallery_sub: 'A responsive image showcase you can swipe, tap, or use arrows to explore our joyful spaces.',
+    gallery_img1: 'Creative studio for learners',
+    gallery_img1_alt: 'Creative learning studio',
+    gallery_img2: 'Hands-on programs in action',
+    gallery_img2_alt: 'Hands-on program session',
+    gallery_img3: 'Welcoming reception and team',
+    gallery_img3_alt: 'Friendly reception area',
+    gallery_img4: 'Positive moments every day',
+    gallery_img4_alt: 'Children enjoying a program',
 
     footer_programs: 'Programs',
     footer_desc: 'Empowering children and teenagers to discover their potential through positive, interactive, and emotionally intelligent education.',
@@ -200,7 +212,7 @@ const i18n = {
     f_dob: 'تاريخ الميلاد',
     f_nationality: 'الجنسية', ph_nationality: 'مثال: كويتي',
     f_interested: 'مهتم بـ', ph_monthly: 'باقة شهرية',
-    ph_summer: 'مخيم صيفي', ph_individual: 'جلسات فردية',
+    ph_summer: 'مخيم صيفي', ph_individual: 'جلسات تطوير فردية',
     ph_workshops: 'ورش عمل', ph_english: ' برامج مهارات اللغة والتواصل',
     f_message: 'الرسالة', ph_message_ph: 'اكتب رسالتك هنا...',
     terms_text: 'أوافق على الشروط والأحكام وسياسة الخصوصية لأكاديمية بي جينيس. أؤكد أن جميع المعلومات المقدمة دقيقة.',
@@ -219,6 +231,18 @@ const i18n = {
     toast_submitting: 'جاري إرسال طلب التسجيل…',
     toast_submitted: 'تم إرسال طلب التسجيل بنجاح!',
     footer_links: 'روابط سريعة',
+    gallery_label: '✦ المعرض',
+    gallery_h2a: 'شاهد التعلم',
+    gallery_h2b: 'في حركة',
+    gallery_sub: 'معرض صور يستجيب لشاشتك ويمكنك تمريره بسلاسة لاستكشاف أجواءنا المبدعة.',
+    gallery_img1: 'استوديو إبداعي للمتعلمين',
+    gallery_img1_alt: 'استوديو تعلم إبداعي',
+    gallery_img2: 'برامج عملية أثناء التطبيق',
+    gallery_img2_alt: 'جلسة برنامج عملي',
+    gallery_img3: 'الاستقبال المرح وفريقنا',
+    gallery_img3_alt: 'منطقة استقبال ودودة',
+    gallery_img4: 'لحظات إيجابية كل يوم',
+    gallery_img4_alt: 'أطفال يستمتعون بالبرنامج',
 
     footer_programs: 'البرامج',
     footer_desc: 'نمكّن الأطفال والمراهقين من اكتشاف إمكاناتهم من خلال تعليم إيجابي وتفاعلي وذكي عاطفياً.',
@@ -233,6 +257,7 @@ const i18n = {
 };
 
 let currentLang = localStorage.getItem('bgenius_lang') || 'en';
+let galleryIndex = 0;
 
 function setLang(lang) {
   currentLang = lang;
@@ -268,6 +293,11 @@ function setLang(lang) {
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const key = el.getAttribute('data-i18n-ph');
     if (t[key] !== undefined) el.setAttribute('placeholder', t[key]);
+  });
+
+  document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+    const key = el.getAttribute('data-i18n-alt');
+    if (t[key] !== undefined) el.setAttribute('alt', t[key]);
   });
 
   // Re-render dynamic components
@@ -489,6 +519,92 @@ function renderFooterPrograms() {
   const t = i18n[currentLang];
   const keys = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'];
   el.innerHTML = keys.map(k => `<li><a href="#contact" class="text-white/70 hover:text-white hover:translate-x-1 inline-block transition-all duration-300 font-medium">${t[k] || k}</a></li>`).join('');
+}
+
+function initGallery() {
+  const track = document.getElementById('gallery-track');
+  const prev = document.getElementById('gallery-prev');
+  const next = document.getElementById('gallery-next');
+  const dots = document.querySelectorAll('.gallery-dot');
+  if (!track || !dots.length) return;
+
+  const cards = Array.from(track.children);
+  const scrollArea = track;
+
+  const clampIndex = (index) => Math.max(0, Math.min(cards.length - 1, index));
+  const updateDots = (index) => {
+    dots.forEach((dot, idx) => dot.classList.toggle('active', idx === index));
+  };
+
+  const scrollToIndex = (index) => {
+    galleryIndex = clampIndex(index);
+    const target = cards[galleryIndex];
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      updateDots(galleryIndex);
+    }
+  };
+
+  const getNearestIndex = () => {
+    const containerRect = scrollArea.getBoundingClientRect();
+    const center = containerRect.left + containerRect.width / 2;
+    let bestIndex = 0;
+    let bestDistance = Infinity;
+    cards.forEach((card, index) => {
+      const cardRect = card.getBoundingClientRect();
+      const cardCenter = cardRect.left + cardRect.width / 2;
+      const distance = Math.abs(cardCenter - center);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        bestIndex = index;
+      }
+    });
+    return clampIndex(bestIndex);
+  };
+
+  let isDragging = false;
+  let startX = 0;
+  let startScroll = 0;
+
+  const endDrag = (event) => {
+    if (!isDragging) return;
+    isDragging = false;
+    scrollArea.classList.remove('dragging');
+    galleryIndex = getNearestIndex();
+    scrollToIndex(galleryIndex);
+    if (event?.pointerId) scrollArea.releasePointerCapture(event.pointerId);
+  };
+
+  scrollArea.addEventListener('pointerdown', (event) => {
+    event.preventDefault();
+    isDragging = true;
+    startX = event.clientX;
+    startScroll = scrollArea.scrollLeft;
+    scrollArea.setPointerCapture(event.pointerId);
+    scrollArea.classList.add('dragging');
+  });
+
+  scrollArea.addEventListener('pointermove', (event) => {
+    if (!isDragging) return;
+    event.preventDefault();
+    const delta = startX - event.clientX;
+    scrollArea.scrollLeft = startScroll + delta;
+  });
+
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((name) => {
+    scrollArea.addEventListener(name, endDrag);
+  });
+
+  scrollArea.addEventListener('scroll', () => {
+    const nearest = getNearestIndex();
+    updateDots(nearest);
+  });
+
+  prev?.addEventListener('click', () => scrollToIndex(galleryIndex - 1));
+  next?.addEventListener('click', () => scrollToIndex(galleryIndex + 1));
+  dots.forEach((dot, index) => dot.addEventListener('click', () => scrollToIndex(index)));
+  window.addEventListener('resize', () => scrollToIndex(galleryIndex));
+  scrollToIndex(0);
 }
 
 /* ────────────────────────────────────────────────
@@ -845,6 +961,7 @@ function observeReveal() {
 document.addEventListener('DOMContentLoaded', () => {
   setLang(currentLang);
   observeReveal();
+  initGallery();
 
   const formFields = document.querySelectorAll('#reg-form input, #reg-form select, #reg-form textarea');
   formFields.forEach(field => {
@@ -865,6 +982,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Auto-start carousel timer
-  slideTimer = setTimeout(nextSlide, 5000);
+  if (typeof nextSlide === 'function') {
+    slideTimer = setTimeout(nextSlide, 5000);
+  }
 });

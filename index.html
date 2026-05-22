@@ -171,7 +171,7 @@
   <section id="hero" class="relative bg-[#226fb4] overflow-hidden min-h-screen flex items-center justify-center pt-20">
     <!-- Background Image with #226fb4 Overlay Layer -->
     <div class="absolute inset-0 z-0">
-      <img src="images/childs-happy.png" alt="Happy Children" class="w-full h-full object-cover mix-blend-overlay opacity-30">
+      <img src="images/reception.jpeg" alt="Happy Children" class="w-full h-full object-cover mix-blend-overlay opacity-30">
       <div class="absolute inset-0 bg-gradient-to-r from-[#226fb4] via-[#226fb4]/90 to-[#226fb4]/60 mix-blend-multiply"></div>
       <div class="absolute inset-0 bg-[#226fb4]/40"></div>
     </div>
@@ -396,7 +396,67 @@
       </div>
     </div>
   </section>
+  <!-- ══════════════════════════════════════════════════
+     GALLERY SECTION
+══════════════════════════════════════════════════ -->
+  <section id="gallery" class="section-pad relative overflow-hidden bg-white">
+    <div class="absolute inset-0 z-0 pointer-events-none" style="background-image: linear-gradient(135deg, rgba(247,144,2,0.06), transparent 30%);"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="section-label" data-i18n="gallery_label">✦ Gallery</div>
+      <h2 class="font-heading text-4xl lg:text-5xl font-black text-navy-dark leading-tight mb-4">
+        <span data-i18n="gallery_h2a">See Learning</span><br />
+        <span class="grad-text" data-i18n="gallery_h2b">In Motion</span>
+      </h2>
+      <p class="text-gray-500 text-lg leading-relaxed max-w-2xl" data-i18n="gallery_sub">
+        A responsive image showcase you can swipe, tap, or use arrows to explore our joyful spaces.
+      </p>
 
+      <div class="gallery-shell mt-12 reveal">
+        <div class="gallery-track-wrapper">
+          <div id="gallery-track" class="gallery-track" aria-roledescription="carousel" role="list">
+            <article class="gallery-card" role="group" aria-label="Slide 1">
+              <img src="images/place-1.jpeg" data-i18n-alt="gallery_img1_alt" alt="Creative learning studio" loading="lazy" decoding="async" />
+              <div class="gallery-caption">
+                <span data-i18n="gallery_img1">Creative studio for learners</span>
+              </div>
+            </article>
+            <article class="gallery-card" role="group" aria-label="Slide 2">
+              <img src="images/place-2.jpeg" data-i18n-alt="gallery_img2_alt" alt="Hands-on program session" loading="lazy" decoding="async" />
+              <div class="gallery-caption">
+                <span data-i18n="gallery_img2">Hands-on programs in action</span>
+              </div>
+            </article>
+            <article class="gallery-card" role="group" aria-label="Slide 3">
+              <img src="images/reception.jpeg" data-i18n-alt="gallery_img3_alt" alt="Friendly reception area" loading="lazy" decoding="async" />
+              <div class="gallery-caption">
+                <span data-i18n="gallery_img3">Welcoming reception and team</span>
+              </div>
+            </article>
+            <article class="gallery-card" role="group" aria-label="Slide 4">
+              <img src="images/two-girls.jpg.jpeg" data-i18n-alt="gallery_img4_alt" alt="Children enjoying a program" loading="lazy" decoding="async" />
+              <div class="gallery-caption">
+                <span data-i18n="gallery_img4">Positive moments every day</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <button id="gallery-prev" type="button" class="gallery-nav gallery-prev" aria-label="Previous image">
+          <i class="ph-bold ph-caret-left" aria-hidden="true"></i>
+        </button>
+        <button id="gallery-next" type="button" class="gallery-nav gallery-next" aria-label="Next image">
+          <i class="ph-bold ph-caret-right" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="gallery-dots flex items-center justify-center mt-6">
+        <button type="button" class="gallery-dot active" aria-label="Slide 1"></button>
+        <button type="button" class="gallery-dot" aria-label="Slide 2"></button>
+        <button type="button" class="gallery-dot" aria-label="Slide 3"></button>
+        <button type="button" class="gallery-dot" aria-label="Slide 4"></button>
+      </div>
+    </div>
+  </section>
   <!-- ══════════════════════════════════════════════════
      PROGRAMS SECTION
 ══════════════════════════════════════════════════ -->
@@ -595,7 +655,7 @@
                   <div class="flex flex-col gap-2 mt-2" id="interested" role="group" aria-labelledby="interested-label">
                     <label class="inline-flex items-center gap-3"><input type="checkbox" name="interested[]" value="monthly" /> <span data-i18n="ph_monthly">Monthly package</span></label>
                     <label class="inline-flex items-center gap-3"><input type="checkbox" name="interested[]" value="summer" /> <span data-i18n="ph_summer">Summer camp</span></label>
-                    <label class="inline-flex items-center gap-3"><input type="checkbox" name="interested[]" value="individual" /> <span data-i18n="ph_individual">Individual sessions</span></label>
+                    <label class="inline-flex items-center gap-3"><input type="checkbox" name="interested[]" value="individual" /> <span data-i18n="ph_individual">Individual development sessions</span></label>
                     <label class="inline-flex items-center gap-3"><input type="checkbox" name="interested[]" value="workshops" /> <span data-i18n="ph_workshops">Workshops</span></label>
                     <label class="inline-flex items-center gap-3"><input type="checkbox" name="interested[]" value="english" /> <span data-i18n="ph_english">English courses</span></label>
                   </div>
