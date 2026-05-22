@@ -84,6 +84,19 @@ h4,
   font-family: var(--font-en-head);
 }
 
+.lang-en,
+.lang-ar {
+  display: block;
+}
+
+html[lang="en"] .lang-ar {
+  display: none !important;
+}
+
+html[lang="ar"] .lang-en {
+  display: none !important;
+}
+
 /* ── SCROLLBAR ─────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 6px;
