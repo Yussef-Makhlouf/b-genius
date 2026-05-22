@@ -34,9 +34,9 @@ const i18n = {
     test_label: '✦ Success Stories',
     test_h2a: 'Families Who', test_h2b: ' Transformed',
     form_label: '✦ Join Us',
-    form_h2a: 'Register Your', form_h2b: ' Child Today',
+    form_h2a: 'Enroll today for a', form_h2b: ' genius experience',
     form_sub: 'Complete the form below and our team will contact you within 24 hours.',
-    step1_title: 'Student Information', step1_sub: 'Step 1 of 4',
+    step1_title: 'Registration form', step1_sub: 'Complete the initial form',
     step2_title: 'Parent Information', step2_sub: 'Step 2 of 4',
     step3_title: 'Program Details', step3_sub: 'Step 3 of 4',
     step4_title: 'Review & Confirm', step4_sub: 'Step 4 of 4',
@@ -44,6 +44,7 @@ const i18n = {
     f_gender: 'Gender', sel_gender: 'Select gender', opt_male: 'Male', opt_female: 'Female',
     f_dob: 'Date of Birth', f_age: 'Age', ph_age: 'Age',
     f_nationality: 'Nationality', ph_nationality: 'e.g. Kuwaiti',
+    f_contact_no: 'Contact No.', ph_contact_no: '+965 XXXX XXXX',
     f_stage: 'School Stage', sel_stage: 'Select stage',
     opt_kinder: 'Kindergarten', opt_primary: 'Primary', opt_middle: 'Middle School', opt_high: 'High School',
     f_civil: 'Civil ID', ph_civil: 'Civil ID number',
@@ -86,7 +87,7 @@ const i18n = {
     f_nationality: 'Nationality', ph_nationality: 'e.g. Kuwaiti',
     f_interested: 'Interested in', ph_monthly: 'Monthly package',
     ph_summer: 'Summer camp', ph_individual: 'Individual sessions',
-    ph_workshops: 'Workshops', ph_english: 'English courses',
+    ph_workshops: 'Workshops', ph_english: 'Language and communication skills programs',
     f_message: 'Message', ph_message_ph: 'Write your message here...',
     terms_text: 'I agree to the Terms & Conditions and Privacy Policy of B-Genius Academy. I confirm that all information provided is accurate.',
     submit_btn: 'Submit Registration',
@@ -95,6 +96,9 @@ const i18n = {
     err_required_dob: 'Date of birth is required.',
     err_future_dob: 'Date of birth cannot be in the future.',
     err_required_nationality: 'Nationality is required.',
+    err_required_contact_no: 'Contact number is required.',
+    err_required_email: 'Email address is required.',
+    err_invalid_email: 'Please enter a valid email address.',
     err_required_interest: 'Please select at least one area of interest.',
     err_required_terms: 'You must agree to the terms to continue.',
     err_submission_failed: 'Submission failed. Please fix the highlighted fields.',
@@ -143,9 +147,9 @@ const i18n = {
     test_label: '✦ قصص النجاح',
     test_h2a: 'أسر تحوّلت', test_h2b: ' معنا',
     form_label: '✦ انضم إلينا',
-    form_h2a: 'سجّل طفلك', form_h2b: ' اليوم',
+    form_h2a: 'سجّل اليوم لتجربة', form_h2b: ' عبقرية',
     form_sub: 'أكمل النموذج أدناه وسيتواصل معك فريقنا خلال 24 ساعة.',
-    step1_title: 'معلومات الطالب', step1_sub: 'الخطوة 1 من 4',
+    step1_title: 'نموذج التسجيل', step1_sub: 'اكمل النموذج الأولي',
     step2_title: 'معلومات ولي الأمر', step2_sub: 'الخطوة 2 من 4',
     step3_title: 'تفاصيل البرنامج', step3_sub: 'الخطوة 3 من 4',
     step4_title: 'المراجعة والتأكيد', step4_sub: 'الخطوة 4 من 4',
@@ -153,6 +157,7 @@ const i18n = {
     f_gender: 'الجنس', sel_gender: 'اختر الجنس', opt_male: 'ذكر', opt_female: 'أنثى',
     f_dob: 'تاريخ الميلاد', f_age: 'العمر', ph_age: 'العمر بالسنوات',
     f_nationality: 'الجنسية', ph_nationality: 'مثال: كويتي',
+    f_contact_no: 'رقم التواصل', ph_contact_no: '+965 XXXX XXXX',
     f_stage: 'المرحلة الدراسية', sel_stage: 'اختر المرحلة',
     opt_kinder: 'رياض أطفال', opt_primary: 'ابتدائي', opt_middle: 'متوسط', opt_high: 'ثانوي',
     f_civil: 'الرقم المدني', ph_civil: 'الرقم المدني',
@@ -196,7 +201,7 @@ const i18n = {
     f_nationality: 'الجنسية', ph_nationality: 'مثال: كويتي',
     f_interested: 'مهتم بـ', ph_monthly: 'باقة شهرية',
     ph_summer: 'مخيم صيفي', ph_individual: 'جلسات فردية',
-    ph_workshops: 'ورش عمل', ph_english: 'دورات إنجليزية',
+    ph_workshops: 'ورش عمل', ph_english: ' برامج مهارات اللغة والتواصل',
     f_message: 'الرسالة', ph_message_ph: 'اكتب رسالتك هنا...',
     terms_text: 'أوافق على الشروط والأحكام وسياسة الخصوصية لأكاديمية بي جينيس. أؤكد أن جميع المعلومات المقدمة دقيقة.',
     submit_btn: 'إرسال طلب التسجيل',
@@ -205,6 +210,9 @@ const i18n = {
     err_required_dob: 'يرجى إدخال تاريخ الميلاد.',
     err_future_dob: 'لا يمكن أن يكون تاريخ الميلاد في المستقبل.',
     err_required_nationality: 'يرجى إدخال الجنسية.',
+    err_required_contact_no: 'يرجى إدخال رقم التواصل.',
+    err_required_email: 'يرجى إدخال البريد الإلكتروني.',
+    err_invalid_email: 'يرجى إدخال بريد إلكتروني صالح.',
     err_required_interest: 'يرجى اختيار مجال واحد على الأقل من الاهتمامات.',
     err_required_terms: 'يجب الموافقة على الشروط للمتابعة.',
     err_submission_failed: 'فشل الإرسال. يرجى تصحيح الحقول المحددة.',
@@ -699,6 +707,8 @@ function submitForm() {
   const gender = document.getElementById('gender');
   const dob = document.getElementById('dob');
   const nationality = document.getElementById('nationality');
+  const contactNo = document.getElementById('contact_no');
+  const email = document.getElementById('email');
   const interestedOptions = document.querySelectorAll('input[name="interested[]"]:checked');
   const terms = document.getElementById('terms');
 
@@ -724,6 +734,21 @@ function submitForm() {
 
   if (!nationality?.value.trim()) {
     setFieldError(nationality, t.err_required_nationality);
+    isValid = false;
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!contactNo?.value.trim()) {
+    setFieldError(contactNo, t.err_required_contact_no);
+    isValid = false;
+  }
+
+  if (!email?.value.trim()) {
+    setFieldError(email, t.err_required_email);
+    isValid = false;
+  } else if (!emailPattern.test(email.value.trim())) {
+    setFieldError(email, t.err_invalid_email);
     isValid = false;
   }
 
