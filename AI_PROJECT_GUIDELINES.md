@@ -61,7 +61,7 @@ The goal is to produce a correct, modern, creative website and dashboard without
 - Favor geometric shapes, dynamic spacing, and strong typography hierarchy.
 - Combine bright brand colors with soft neutrals and deep accents.
 - Use motion lightly: reveal animations, hover transitions, scroll-based entrance effects.
-- Keep the design age-appropriate for children and teens.
+- Keep the design age-appropriate for individuals  and teens.
 
 ### 2.4 Branding and consistency
 - Maintain consistency for colors, fonts, spacing, and buttons.

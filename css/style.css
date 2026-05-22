@@ -450,7 +450,7 @@ h4,
   transform: translateX(0);
 }
 
-/* Stagger children with longer delays for more dramatic effect */
+/* Stagger individuals  with longer delays for more dramatic effect */
 .stagger>*:nth-child(1) {
   transition-delay: 0.08s;
 }

@@ -21,13 +21,13 @@ const i18n = {
     about_years: 'Years of Experience', about_award: 'Award-Winning Programs',
     val1_t: 'Positive Education', val1_d: 'Strength-based approach',
     val2_t: 'Emotional Growth', val2_d: 'EQ development focus',
-    val3_t: 'Confidence Building', val3_d: 'Empowering every child',
+    val3_t: 'Confidence Building', val3_d: 'Empowering every individuals ',
     val4_t: 'Family Partnership', val4_d: 'Parents as co-creators',
     val5_t: 'Interactive Learning', val5_d: 'Hands-on activities',
     val6_t: 'Creative Expression', val6_d: 'Arts & communication',
     prog_label: '✦ Our Programs',
     prog_h2a: 'Programs Designed for', prog_h2b: 'Every Stage of Growth',
-    prog_sub: 'Eight specialized programs crafted by child development experts to nurture the whole child — mind, heart, and character.',
+    prog_sub: 'Eight specialized programs crafted by individuals  development experts to nurture the whole individuals  — mind, heart, and character.',
     price_label: '✦ Investment Plans',
     price_h2a: 'Choose Your', price_h2b: 'Growth Journey',
     price_sub: 'Flexible packages designed to fit every family\'s needs and goals.',
@@ -80,7 +80,7 @@ const i18n = {
     cta_h2a: 'Let\'s Build Their', cta_h2b: 'Future Together.',
     cta_sub: 'One free consultation. Infinite possibilities. Book today and discover which program is the perfect fit for your child.',
     cta_btn1: 'Book Free Consultation', cta_btn2: 'View All Programs',
-    cta_stat1: 'Children Transformed', cta_stat2: 'Expert Programs', cta_stat3: 'Parent Satisfaction',     cta_stat4: 'Years of Excellence',
+    cta_stat1: 'individuals  Transformed', cta_stat2: 'Expert Programs', cta_stat3: 'Parent Satisfaction',     cta_stat4: 'Years of Excellence',
     f_fullname: 'Full Name', ph_fullname: 'Student\'s full name',
     f_gender: 'Gender', sel_gender: 'Select gender', opt_male: 'Male', opt_female: 'Female',
     f_dob: 'Date of Birth',
@@ -116,7 +116,7 @@ const i18n = {
     gallery_img3: 'Welcoming reception and team',
     gallery_img3_alt: 'Friendly reception area',
     gallery_img4: 'Positive moments every day',
-    gallery_img4_alt: 'Children enjoying a program',
+    gallery_img4_alt: 'individuals  enjoying a program',
 
     footer_programs: 'Programs',
     footer_desc: 'Empowering individuals to discover their potential through interactive, enriching, and emotionally intelligent skill-development experiences within a modern training, educational, and recreational environment.',
@@ -146,13 +146,13 @@ const i18n = {
     about_years: 'سنوات من الخبرة', about_award: 'برامج حائزة على جوائز',
     val1_t: 'التعليم الإيجابي', val1_d: 'نهج قائم على القوة',
     val2_t: 'النمو العاطفي', val2_d: 'تطوير الذكاء العاطفي',
-    val3_t: 'بناء الثقة', val3_d: 'تمكين كل طفل',
+    val3_t: 'بناء الثقة', val3_d: 'تمكين كل الأفراد',
     val4_t: 'الشراكة الأسرية', val4_d: 'الأهل شركاء حقيقيون',
     val5_t: 'التعلّم التفاعلي', val5_d: 'أنشطة عملية وممتعة',
     val6_t: 'التعبير الإبداعي', val6_d: 'الفنون والتواصل',
     prog_label: '✦ برامجنا',
     prog_h2a: 'برامج مصمّمة لكل', prog_h2b: 'مرحلة من مراحل النمو',
-    prog_sub: 'ثمانية برامج متخصصة صمّمها خبراء تنمية الطفل لتنشئة الطفل بشكل شامل — عقلاً وقلباً وشخصية.',
+    prog_sub: 'ثمانية برامج متخصصة صمّمها خبراء تنمية الأفراد لتنشئة الأفراد بشكل شامل — عقلاً وقلباً وشخصية.',
     price_label: '✦ خطط الاستثمار',
     price_h2a: 'اختر رحلة', price_h2b: 'نموّك معنا',
     price_sub: 'باقات مرنة مصمّمة لتناسب احتياجات وأهداف كل أسرة.',
@@ -199,14 +199,14 @@ const i18n = {
     terms_text: 'أوافق على الشروط والأحكام وسياسة الخصوصية لأكاديمية بي جينيس. أؤكد أن جميع المعلومات المقدمة دقيقة.',
     submit_btn: 'إرسال طلب التسجيل',
     success_title: 'تم التسجيل بنجاح!',
-    success_sub: 'شكراً لانضمامك إلى أكاديمية بي جينيس. سيتواصل معك فريقنا خلال 24 ساعة لتأكيد تسجيل طفلك.',
+    success_sub: 'شكراً لانضمامك إلى أكاديمية بي جينيس. سيتواصل معك فريقنا خلال 24 ساعة لتأكيد تسجيل الأفرادك.',
     success_btn: 'استكشف البرامج',
     btn_back: 'رجوع', btn_next: 'متابعة',
     cta_label: '✦ ابدأ الخطوة الأولى',
     cta_h2a: 'لنبني مستقبلهم', cta_h2b: 'معاً.',
-    cta_sub: 'استشارة مجانية واحدة. إمكانات لا حدود لها. احجز اليوم واكتشف البرنامج المثالي لطفلك.',
+    cta_sub: 'استشارة مجانية واحدة. إمكانات لا حدود لها. احجز اليوم واكتشف البرنامج المثالي لالأفرادك.',
     cta_btn1: 'احجز استشارة مجانية', cta_btn2: 'عرض جميع البرامج',
-    cta_stat1: 'طفل تحوّل', cta_stat2: 'برنامج متخصص', cta_stat3: 'رضا الأهالي',     cta_stat4: 'سنوات التميّز',
+    cta_stat1: 'الأفراد تحوّل', cta_stat2: 'برنامج متخصص', cta_stat3: 'رضا الأهالي',     cta_stat4: 'سنوات التميّز',
     f_fullname: 'الاسم الكامل', ph_fullname: 'اسم الطالب كاملاً',
     f_gender: 'الجنس', sel_gender: 'اختر الجنس', opt_male: 'ذكر', opt_female: 'أنثى', opt_other: 'أخرى',
     f_dob: 'تاريخ الميلاد',
@@ -431,7 +431,7 @@ function renderPrograms() {
 // const testimonials = [
 //   {
 //     nameEn: 'Sarah Al-Rashidi', nameAr: 'سارة الراشدي',
-//     roleEn: 'Mother of 2 – Kuwait', roleAr: 'أم لطفلين – الكويت',
+//     roleEn: 'Mother of 2 – Kuwait', roleAr: 'أم لالأفرادين – الكويت',
 //     textEn: 'The transformation in my son after just 3 months in the Mindful Program is incredible. He\'s calmer, more focused, and so much more confident. B-Genius is truly exceptional.',
 //     textAr: 'التحوّل الذي حدث في ابني بعد 3 أشهر فقط في برنامج التيقظ الذهني مذهل. أصبح أكثر هدوءاً وتركيزاً وثقةً بنفسه. أكاديمية بي جينيس استثنائية حقاً.',
 //     stars: 5, emoji: '<i class="ph-duotone ph-user-circle"></i>'
@@ -528,7 +528,7 @@ function initGallery() {
   const dots = document.querySelectorAll('.gallery-dot');
   if (!track || !dots.length) return;
 
-  const cards = Array.from(track.children);
+  const cards = Array.from(track.individuals );
   const scrollArea = track;
 
   const clampIndex = (index) => Math.max(0, Math.min(cards.length - 1, index));
