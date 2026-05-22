@@ -119,7 +119,7 @@ const i18n = {
     gallery_img4_alt: 'Children enjoying a program',
 
     footer_programs: 'Programs',
-    footer_desc: 'Empowering children and teenagers to discover their potential through positive, interactive, and emotionally intelligent education.',
+    footer_desc: 'Empowering individuals to discover their potential through interactive, enriching, and emotionally intelligent skill-development experiences within a modern training, educational, and recreational environment.',
     footer_addr: 'Kuwait City, Kuwait', footer_hours: 'Sun–Thu: 9AM – 8PM',
     footer_copy: '© 2026 B-Genius Academy. All rights reserved.',
     footer_slogan: 'Act to Impact — Building Tomorrow\'s Leaders Today',
@@ -245,7 +245,7 @@ const i18n = {
     gallery_img4_alt: 'أطفال يستمتعون بالبرنامج',
 
     footer_programs: 'البرامج',
-    footer_desc: 'نمكّن الأطفال والمراهقين من اكتشاف إمكاناتهم من خلال تعليم إيجابي وتفاعلي وذكي عاطفياً.',
+    footer_desc: 'نمكّن الأفراد من اكتشاف إمكاناتهم من خلال تجارب تطوير مهارات تفاعلية وغنية وذكية عاطفياً ضمن بيئة تدريبية وتعليمية وترفيهية حديثة.',
     footer_addr: 'مدينة الكويت، الكويت', footer_hours: 'الأحد–الخميس: 9 صباحاً – 8 مساءً',
     footer_copy: '© 2026 أكاديمية بي جينيس. جميع الحقوق محفوظة.',
     footer_slogan: 'تصرّف لتؤثّر — نبني قادة المستقبل اليوم',
@@ -537,10 +537,12 @@ function initGallery() {
   };
 
   const scrollToIndex = (index) => {
-    galleryIndex = clampIndex(index);
-    const target = cards[galleryIndex];
+    const clamped = clampIndex(index);
+    const target = cards[clamped];
     if (target) {
-      target.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+      galleryIndex = clamped;
+      const left = target.offsetLeft;
+      scrollArea.scrollTo({ left, behavior: 'smooth' });
       updateDots(galleryIndex);
     }
   };
@@ -600,8 +602,18 @@ function initGallery() {
     updateDots(nearest);
   });
 
-  prev?.addEventListener('click', () => scrollToIndex(galleryIndex - 1));
-  next?.addEventListener('click', () => scrollToIndex(galleryIndex + 1));
+  const updateGalleryIndex = () => { galleryIndex = getNearestIndex(); };
+
+  prev?.addEventListener('click', () => {
+    updateGalleryIndex();
+    scrollToIndex(galleryIndex - 1);
+  });
+
+  next?.addEventListener('click', () => {
+    updateGalleryIndex();
+    scrollToIndex(galleryIndex + 1);
+  });
+
   dots.forEach((dot, index) => dot.addEventListener('click', () => scrollToIndex(index)));
   window.addEventListener('resize', () => scrollToIndex(galleryIndex));
   scrollToIndex(0);
