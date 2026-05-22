@@ -313,14 +313,14 @@ function setLang(lang) {
    PROGRAMS DATA
 ──────────────────────────────────────────────── */
 const programs = [
-  { emoji: '<i class="ph-duotone ph-flower-lotus"></i>', color: '#f79002', key: 'p1', descEn: 'Mindfulness & emotional regulation for a calmer, focused mind.', descAr: 'الوعي الذهني وضبط العواطف لعقل هادئ ومركّز.', age: '6–14', key_age: '6–14' },
-  { emoji: '<i class="ph-duotone ph-microphone-stage"></i>', color: '#226fb4', key: 'p2', descEn: 'Unleashing creativity through storytelling, art, and performance.', descAr: 'إطلاق الإبداع عبر القصص والفنون والأداء.', age: '8–16', key_age: '8–16' },
-  { emoji: '<i class="ph-duotone ph-shield-star"></i>', color: '#e85d04', key: 'p3', descEn: 'Building positive behaviors and self-discipline in a fun way.', descAr: 'بناء السلوكيات الإيجابية والانضباط الذاتي.', age: '5–12', key_age: '5–12' },
-  { emoji: '<i class="ph-duotone ph-palette"></i>', color: '#7b2d8b', key: 'p4', descEn: 'Connecting emotional intelligence with artistic expression.', descAr: 'ربط الذكاء العاطفي بالتعبير الفني.', age: '7–15', key_age: '7–15' },
-  { emoji: '<i class="ph-duotone ph-flask"></i>', color: '#0d9e6e', key: 'p5', descEn: 'Science-based mindfulness tools for a balanced inner world.', descAr: 'أدوات علمية للتيقظ الذهني وتحقيق التوازن.', age: '9–17', key_age: '9–17' },
-  { emoji: '<i class="ph-duotone ph-crown"></i>', color: '#c9950a', key: 'p6', descEn: 'Leadership, decision-making, and communication skills for kids.', descAr: 'مهارات القيادة واتخاذ القرار والتواصل للصغار.', age: '8–14', key_age: '8–14' },
-  { emoji: '<i class="ph-duotone ph-users-three"></i>', color: '#226fb4', key: 'p7', descEn: 'Equipping parents with positive, science-based parenting tools.', descAr: 'تجهيز الأهل بأدوات تربوية إيجابية مبنية على العلم.', age: 'Parents', key_age: 'للأهل' },
-  { emoji: '<i class="ph-duotone ph-sun"></i>', color: '#f79002', key: 'p8', descEn: 'Morning energy, growth mindset, and daily success habits.', descAr: 'طاقة صباحية وعقلية النمو وعادات النجاح اليومية.', age: '10–18', key_age: '10–18' },
+  { emoji: '<i class="ph-duotone ph-flower-lotus"></i>', color: '#f79002', key: 'p1', descEn: 'Mindfulness & emotional regulation for a calmer, focused mind.', descAr: 'الوعي الذهني وضبط العواطف لعقل هادئ ومركّز.' },
+  { emoji: '<i class="ph-duotone ph-microphone-stage"></i>', color: '#226fb4', key: 'p2', descEn: 'Unleashing creativity through storytelling, art, and performance.', descAr: 'إطلاق الإبداع عبر القصص والفنون والأداء.' },
+  { emoji: '<i class="ph-duotone ph-shield-star"></i>', color: '#e85d04', key: 'p3', descEn: 'Building positive behaviors and self-discipline in a fun way.', descAr: 'بناء السلوكيات الإيجابية والانضباط الذاتي.' },
+  { emoji: '<i class="ph-duotone ph-palette"></i>', color: '#3fc57c', key: 'p4', descEn: 'Connecting emotional intelligence with artistic expression.', descAr: 'ربط الذكاء العاطفي بالتعبير الفني.' },
+  { emoji: '<i class="ph-duotone ph-flask"></i>', color: '#0d9e6e', key: 'p5', descEn: 'Science-based mindfulness tools for a balanced inner world.', descAr: 'أدوات علمية للتيقظ الذهني وتحقيق التوازن.' },
+  { emoji: '<i class="ph-duotone ph-crown"></i>', color: '#c9950a', key: 'p6', descEn: 'Leadership, decision-making, and communication skills for kids.', descAr: 'مهارات القيادة واتخاذ القرار والتواصل للصغار.' },
+  { emoji: '<i class="ph-duotone ph-users-three"></i>', color: '#226fb4', key: 'p7', descEn: 'Equipping parents with positive, science-based parenting tools.', descAr: 'تجهيز الأهل بأدوات تربوية إيجابية مبنية على العلم.' },
+  { emoji: '<i class="ph-duotone ph-sun"></i>', color: '#f79002', key: 'p8', descEn: 'Morning energy, growth mindset, and daily success habits.', descAr: 'طاقة صباحية وعقلية النمو وعادات النجاح اليومية.' },
 ];
 
 function renderPrograms() {
@@ -339,7 +339,6 @@ function renderPrograms() {
       <p style="color:#fff; font-size:.9rem; line-height:1.6; margin-bottom:1.5rem">${currentLang === 'ar' ? p.descAr : p.descEn}</p>
       
       <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">
-        <span style="font-size:.8rem; color:${p.color}; font-weight:700; color:#fff; ">${ageLabel} ${currentLang === 'ar' ? p.key_age : p.age}</span>
         
         <a href="#contact" class="flex items-center justify-center transition-all duration-300" 
            style="font-size:.85rem; color:${p.color}; color:#fff; padding:.4rem 1rem;  font-weight:700; text-decoration:none; " 
