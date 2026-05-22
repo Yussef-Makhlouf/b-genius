@@ -1049,6 +1049,11 @@ html[lang="ar"] .lang-en {
   display: block;
 }
 
+#reg-form.submitted #step-1,
+#reg-form.submitted .submit-section {
+  display: none !important;
+}
+
 /* ── PROGRESS BAR ──────────────────────────────────────── */
 .progress-step {
   width: 44px;

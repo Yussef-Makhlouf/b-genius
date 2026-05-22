@@ -4,7 +4,7 @@
 ──────────────────────────────────────────────── */
 const i18n = {
   en: {
-    brand: 'B-Genius', brand_sub: 'Academy',
+    brand: 'B-Genius', brand_sub: 'Center',
     nav_home: 'Home', nav_about: 'About', nav_programs: 'Programs',
     nav_packages: 'Packages', nav_testimonials: 'Testimonials',
     nav_contact: 'Contact', nav_cta: 'Register Now',
@@ -70,10 +70,10 @@ const i18n = {
     day_sat: 'Sat', day_sun: 'Sun', day_mon: 'Mon', day_tue: 'Tue', day_wed: 'Wed', day_thu: 'Thu',
     confirm_title: 'Ready to Submit!',
     confirm_sub: 'Please review and submit your registration. Our team will contact you within 24 hours.',
-    terms_text: 'I agree to the Terms & Conditions and Privacy Policy of B-Genius Academy. I confirm that all information provided is accurate.',
+    terms_text: 'I agree to the Terms & Conditions and Privacy Policy of B-Genius Center. I confirm that all information provided is accurate.',
     submit_btn: 'Submit Registration',
     success_title: 'Registration Successful!',
-    success_sub: 'Thank you for joining B-Genius Academy. Our team will reach out to you within 24 hours to confirm your child\'s enrollment.',
+    success_sub: 'Thank you for joining B-Genius Center. Our team will reach out to you within 24 hours to confirm your child\'s enrollment.',
     success_btn: 'Explore Programs',
     btn_back: 'Back', btn_next: 'Continue',
     cta_label: '✦ Take the First Step',
@@ -89,7 +89,7 @@ const i18n = {
     ph_summer: 'Summer camp', ph_individual: 'Individual development sessions ',
     ph_workshops: 'Workshops', ph_english: 'Language and communication skills programs',
     f_message: 'Message', ph_message_ph: 'Write your message here...',
-    terms_text: 'I agree to the Terms & Conditions and Privacy Policy of B-Genius Academy. I confirm that all information provided is accurate.',
+    terms_text: 'I agree to the Terms & Conditions and Privacy Policy of B-Genius Center. I confirm that all information provided is accurate.',
     submit_btn: 'Submit Registration',
     err_required_fullname: 'Full name is required.',
     err_required_gender: 'Please select your gender.',
@@ -121,7 +121,7 @@ const i18n = {
     footer_programs: 'Programs',
     footer_desc: 'Empowering individuals to discover their potential through interactive, enriching, and emotionally intelligent skill-development experiences within a modern training, educational, and recreational environment.',
     footer_addr: 'Kuwait - Hawally - Block 12  Beirut street Nugra Tower 4th floor', footer_hours: 'Sat - Thurs: 9AM – 8PM',
-    footer_copy: '© 2026 B-Genius Academy. All rights reserved.',
+    footer_copy: '© 2026 B-Genius Center. All rights reserved.',
     footer_slogan: 'Act to Impact — Building Tomorrow\'s Leaders Today',
     review_student: 'Student', review_parent: 'Parent', review_program: 'Program',
     footer_social_insta: 'Instagram', footer_social_wa: 'WhatsApp', footer_social_x: 'X', footer_social_tiktok: 'TikTok',
@@ -256,6 +256,9 @@ const i18n = {
   }
 };
 
+const API_ENDPOINT = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost'
+  ? 'http://localhost:3000/api/register'
+  : '/api/register';
 let currentLang = localStorage.getItem('bgenius_lang') || 'en';
 let galleryIndex = 0;
 
@@ -825,7 +828,7 @@ function showToast(message, type = 'success') {
   return createToast(message, type);
 }
 
-function submitForm() {
+async function submitForm() {
   clearValidation();
   const t = i18n[currentLang];
   showToast(t.toast_submitting, 'pending');
@@ -837,6 +840,7 @@ function submitForm() {
   const contactNo = document.getElementById('contact_no');
   const email = document.getElementById('email');
   const interestedOptions = document.querySelectorAll('input[name="interested[]"]:checked');
+  const message = document.getElementById('message');
   const terms = document.getElementById('terms');
 
   let isValid = true;
@@ -900,19 +904,71 @@ function submitForm() {
     return;
   }
 
-  const pendingToast = document.querySelector('.toast--pending');
-  if (pendingToast) pendingToast.remove();
+  const payload = {
+    fullname: fullname.value.trim(),
+    gender: gender.value,
+    dob: dob.value,
+    nationality: nationality.value.trim(),
+    contact_no: contactNo.value.trim(),
+    email: email.value.trim(),
+    interests: Array.from(interestedOptions).map(input => input.value),
+    message: message?.value.trim() || '',
+    terms: true,
+  };
 
-  showToast(t.toast_submitted, 'success');
+  try {
+    const response = await fetch(API_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
 
-  window.setTimeout(() => {
-    const step1 = document.getElementById('step-1');
-    if (step1) step1.classList.remove('active');
-    const success = document.getElementById('step-success');
-    if (success) success.classList.add('active');
-    const formNav = document.getElementById('form-nav');
-    if (formNav) formNav.style.display = 'none';
-  }, 500);
+    const result = await response.json();
+    const pendingToast = document.querySelector('.toast--pending');
+    if (pendingToast) pendingToast.remove();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || 'Submission failed. Please try again.');
+    }
+
+    showToast(t.toast_submitted, 'success');
+    window.setTimeout(() => {
+      const form = document.getElementById('reg-form');
+      if (form) form.classList.add('submitted');
+      const step1 = document.getElementById('step-1');
+      if (step1) step1.classList.remove('active');
+      const success = document.getElementById('step-success');
+      if (success) success.classList.add('active');
+      const formNav = document.getElementById('form-nav');
+      if (formNav) formNav.style.display = 'none';
+    }, 500);
+  } catch (error) {
+    const pendingToast = document.querySelector('.toast--pending');
+    if (pendingToast) pendingToast.remove();
+    showToast(error.message || t.err_submission_failed, 'error');
+    console.error('Registration error:', error);
+  }
+}
+
+function resetForm() {
+  const form = document.getElementById('reg-form');
+  if (!form) return;
+
+  form.classList.remove('submitted');
+  form.reset();
+  clearValidation();
+
+  const step1 = document.getElementById('step-1');
+  if (step1) step1.classList.add('active');
+
+  const success = document.getElementById('step-success');
+  if (success) success.classList.remove('active');
+
+  const formNav = document.getElementById('form-nav');
+  if (formNav) formNav.style.display = 'none';
+
+  const firstField = document.getElementById('fullname');
+  if (firstField) firstField.focus();
 }
 
 /* ────────────────────────────────────────────────
