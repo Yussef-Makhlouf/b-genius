@@ -120,7 +120,7 @@ const i18n = {
 
     footer_programs: 'Programs',
     footer_desc: 'Empowering individuals to discover their potential through interactive, enriching, and emotionally intelligent skill-development experiences within a modern training, educational, and recreational environment.',
-    footer_addr: 'Kuwait City, Kuwait', footer_hours: 'Sun–Thu: 9AM – 8PM',
+    footer_addr: 'Kuwait - Hawally - Block 12  Beirut street Nugra Tower 4th floor', footer_hours: 'Sat - Thurs: 9AM – 8PM',
     footer_copy: '© 2026 B-Genius Academy. All rights reserved.',
     footer_slogan: 'Act to Impact — Building Tomorrow\'s Leaders Today',
     review_student: 'Student', review_parent: 'Parent', review_program: 'Program',
@@ -246,7 +246,7 @@ const i18n = {
 
     footer_programs: 'البرامج',
     footer_desc: 'نمكّن الأفراد من اكتشاف إمكاناتهم من خلال تجارب تطوير مهارات تفاعلية وغنية وذكية عاطفياً ضمن بيئة تدريبية وتعليمية وترفيهية حديثة.',
-    footer_addr: 'مدينة الكويت، الكويت', footer_hours: 'الأحد–الخميس: 9 صباحاً – 8 مساءً',
+    footer_addr: 'الكويت - حولي - بلوك ١٢، شارع بيروت، برج النجرة، الطابق الرابع ', footer_hours: 'الأحد–الخميس: 9 صباحاً – 8 مساءً',
     footer_copy: '© 2026 أكاديمية بي جينيس. جميع الحقوق محفوظة.',
     footer_slogan: 'تصرّف لتؤثّر — نبني قادة المستقبل اليوم',
     review_student: 'الطالب', review_parent: 'ولي الأمر', review_program: 'البرنامج',
