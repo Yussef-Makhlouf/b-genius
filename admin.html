@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B-Genius Admin Inbox</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" href="/images/b-genius.png" />
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900">
+  <div class="max-w-6xl mx-auto px-4 py-8">
+    <header class="mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+          <p class="text-sm uppercase tracking-[0.24em] text-slate-500">Admin Inbox</p>
+          <h1 class="mt-2 text-3xl font-extrabold text-slate-900">Visitor Registrations</h1>
+          <p class="mt-2 text-slate-600 max-w-2xl">This page reads the saved visitor registration data from the server and shows every submission in one place.</p>
+        </div>
+        <button id="refreshBtn" class="inline-flex items-center justify-center rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800">Refresh</button>
+      </div>
+      <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <span id="status" class="text-sm text-slate-700">Loading submissions…</span>
+      </div>
+    </header>
+
+    <main>
+      <div id="list" class="space-y-4"></div>
+      <div id="empty" class="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-600 hidden">
+        No registration data was found yet.
+      </div>
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

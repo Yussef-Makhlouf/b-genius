@@ -90,6 +90,22 @@ app.post('/api/register', async (req, res) => {
   }
 });
 
+app.get('/api/submissions', async (req, res) => {
+  try {
+    const filePath = path.join(__dirname, 'data', 'submissions.json');
+    if (!existsSync(filePath)) {
+      return res.json([]);
+    }
+
+    const raw = await readFile(filePath, 'utf8');
+    const submissions = raw ? JSON.parse(raw) : [];
+    res.json(submissions);
+  } catch (error) {
+    console.error('Submissions load error:', error);
+    res.status(500).json({ success: false, message: 'Unable to load submissions.' });
+  }
+});
+
 function buildFriendlyErrorMessage(error) {
   const msg = String(error.message || '').toLowerCase();
 
@@ -241,7 +257,7 @@ function getUserHtml(fullname, submission) {
           <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(15,23,42,0.08);">
             <tr>
               <td style="background:#ffffff;padding:28px 32px;text-align:center;">
-                <img src="https://bgenius-centerkw.com/images/logo.png" alt="${SITE_NAME}" width="120" style="display:block;margin:0 auto 18px;" />
+                <img src="https://bgenius-centerkw.com/images/b-genius-1.png" alt="${SITE_NAME}" width="120" style="display:block;margin:0 auto 18px;" />
                 <h1 style="margin:0;font-size:28px;font-weight:800;color:#0f172a;">Thank you for registering!</h1>
                 <p style="margin:10px 0 0;color:#64748b;font-size:15px;line-height:1.7;">Hi ${fullname}, we received your registration and our admissions team will contact you within 24 hours.</p>
               </td>
