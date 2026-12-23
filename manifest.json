@@ -30,7 +30,7 @@
       "name": "Register",
       "short_name": "Register",
       "description": "Open the registration form.",
-      "url": "/#register",
+      "url": "/#contact",
       "icons": [
         {
           "src": "/images/logo-navy.png",

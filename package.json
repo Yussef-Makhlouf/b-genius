@@ -1,15 +1,19 @@
 {
   "name": "b-genius-backend",
   "version": "1.0.0",
-  "description": "Express backend for B-Genius Academy registration form with email notifications.",
+  "description": "BGenius Center landing page, registration API and requests dashboard.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "create-admin": "node scripts/create-admin.js"
   },
   "dependencies": {
+    "bidi-js": "^1.1.0",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
+    "exceljs": "^4.4.0",
     "express": "^4.18.2",
-    "nodemailer": "^6.9.4"
+    "nodemailer": "^11.1.0",
+    "pdfkit": "^0.21.0"
   }
 }

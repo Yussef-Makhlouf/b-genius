@@ -1,0 +1,82 @@
+/* BGenius dropdowns and date pickers (js/controls.js), shared by the landing page and the dashboard. */
+.bgc { position: relative; min-width: 0; }
+.bgc > .bgc-native { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; pointer-events: none; }
+.bgc > .bgc-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; text-align: start; cursor: pointer; background-image: none; }
+.bgc > .bgc-btn.form-select, .bgc > .bgc-btn.form-input { padding: 1rem 1.3rem; }
+.bgc-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bgc-empty .bgc-value { color: #66788c; }
+.bgc-i { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bgc-btn > .bgc-i { color: #226fb4; transition: transform .18s; }
+.bgc-btn:hover { border-color: #226fb4; }
+.bgc-btn[aria-expanded="true"] { border-color: #f79002; outline: 3px solid #f7900240; outline-offset: 0; }
+.bgc-btn[aria-expanded="true"][aria-haspopup="listbox"] > .bgc-i { transform: rotate(180deg); }
+.invalid + .bgc-btn { border-color: #dc2626; }
+[dir="rtl"] .bgc-flip { transform: scaleX(-1); transform-origin: 12px 12px; }
+
+/* Panel */
+.bgc-pop { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; border-radius: 16px; background: #fff; color: #22344a; box-shadow: 0 0 0 1px #d9e5f1, 0 18px 44px #07142833; overflow: auto; font-size: 15px; line-height: 1.5; letter-spacing: normal; text-transform: none; }
+.bgc-pop:popover-open { animation: bgc-in .16s ease-out; }
+@keyframes bgc-in { from { opacity: 0; transform: translateY(-6px); } }
+.bgc-pop button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.bgc-pop button:disabled { cursor: default; }
+.bgc-pop :focus-visible { outline: 3px solid #f79002; outline-offset: -3px; }
+.bgc-title { display: none; }
+
+/* Dropdown */
+.bgc-list { padding: 6px; max-width: min(420px, calc(100vw - 16px)); }
+.bgc-opt { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 44px; padding: 8px 12px; border-radius: 10px; cursor: pointer; }
+.bgc-opt + .bgc-opt { margin-top: 2px; }
+.bgc-opt .bgc-i { visibility: hidden; color: #f79002; stroke-width: 2.6; }
+.bgc-opt:hover, .bgc-opt:focus { background: #e6f0fa; color: #174d83; }
+.bgc-opt[aria-selected="true"] { background: #226fb4; color: #fff; font-weight: 600; }
+.bgc-opt[aria-selected="true"] .bgc-i { visibility: visible; color: #ffb340; }
+
+/* Calendar */
+.bgc-date { width: 328px; }
+.bgc-head { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 12px; background: #226fb4; color: #fff; }
+.bgc-head::before { content: ""; position: absolute; inset-block: -26px; inset-inline-end: 34px; width: 110px; background: url("../images/sign-white-sm.png") center / contain no-repeat; opacity: .13; pointer-events: none; }
+.bgc-head > * { position: relative; }
+.bgc-when { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: 17px; font-weight: 600; }
+.bgc-when span { padding: 0 6px; }
+.bgc-pop .bgc-when button { min-height: 40px; padding: 0 10px; border-radius: 10px; }
+.bgc-pop .bgc-arrow { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; }
+.bgc-pop .bgc-when button:hover, .bgc-pop .bgc-arrow:hover:not(:disabled) { background: #1a5490; }
+.bgc-arrow:disabled { opacity: .35; }
+.bgc-grid { display: grid; gap: 2px; padding: 12px 12px 6px; }
+.bgc-by-day { grid-template-columns: repeat(7, 1fr); grid-template-rows: 28px; grid-auto-rows: 40px; min-height: 296px; align-content: start; }
+.bgc-by-month, .bgc-by-year { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 6px; min-height: 296px; }
+.bgc-wd { text-align: center; font-size: 13px; color: #566a81; }
+.bgc-pop .bgc-cell { border-radius: 10px; padding: 0; font-variant-numeric: tabular-nums; }
+.bgc-by-month .bgc-cell, .bgc-by-year .bgc-cell { background: #f1f6fb; }
+.bgc-pop .bgc-cell:hover:not(:disabled) { background: #d9e9f8; color: #174d83; }
+.bgc-pop .bgc-cell[aria-current] { box-shadow: inset 0 0 0 2px #226fb4; color: #174d83; font-weight: 600; }
+.bgc-pop .bgc-cell[aria-pressed="true"] { background: #f79002; color: #071428; font-weight: 600; box-shadow: none; }
+.bgc-pop .bgc-cell:disabled { color: #a9b7c6; background: none; }
+.bgc-foot { display: flex; justify-content: space-between; padding: 0 12px 10px; }
+.bgc-foot:empty { padding-bottom: 6px; }
+.bgc-pop .bgc-foot button { min-height: 40px; padding: 0 12px; border-radius: 10px; color: #1a5490; font-weight: 600; }
+.bgc-pop .bgc-foot button:hover:not(:disabled) { background: #e6f0fa; }
+.bgc-foot button:disabled { opacity: .4; }
+
+/* Checkboxes in the registration form */
+#reg-form input[type="checkbox"] { appearance: none; flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin: 0; border: 2px solid #9db6cf; border-radius: 7px; background: #fff; cursor: pointer; transition: background .15s, border-color .15s; }
+#reg-form input[type="checkbox"]::after { content: ""; width: 6px; height: 11px; margin-top: -3px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) scale(0); transition: transform .15s; }
+#reg-form input[type="checkbox"]:checked { background: #226fb4; border-color: #226fb4; }
+#reg-form input[type="checkbox"]:checked::after { transform: rotate(45deg); }
+#reg-form label:hover > input[type="checkbox"]:not(:checked) { border-color: #226fb4; }
+#reg-form #interested label { cursor: pointer; min-height: 32px; }
+
+/* Phone: the panel slides up from the bottom, within thumb reach */
+@media (max-width: 560px) {
+  .bgc-pop { inset: auto 0 0; width: 100%; max-width: none; max-height: 85dvh; border-radius: 20px 20px 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .bgc-pop::backdrop { background: #07142880; }
+  .bgc-title { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px; font-size: 17px; color: #071428; }
+  .bgc-pop .bgc-x { display: grid; place-items: center; width: 44px; height: 44px; margin-inline-end: -12px; border-radius: 10px; color: #566a81; }
+  .bgc-list { padding: 0 10px calc(14px + env(safe-area-inset-bottom)); }
+  .bgc-list .bgc-title { padding-inline: 10px; }
+  .bgc-opt { min-height: 50px; font-size: 16px; }
+  .bgc-by-day { grid-auto-rows: 44px; min-height: 320px; }
+  .bgc-by-month, .bgc-by-year { min-height: 320px; }
+  @keyframes bgc-in { from { transform: translateY(40px); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .bgc-pop:popover-open { animation: none; } .bgc-btn > .bgc-i { transition: none; } }

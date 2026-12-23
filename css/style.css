@@ -1054,6 +1054,23 @@ html[lang="ar"] .lang-en {
   display: none !important;
 }
 
+/* ── TERMS DIALOG ──────────────────────────────────────── */
+.terms-link { display: inline; font: inherit; font-weight: 700; color: #1a5490; text-decoration: underline; text-underline-offset: 3px; }
+.terms-link:hover { color: #b35f00; }
+.terms-dialog { margin: auto; width: min(640px, calc(100vw - 32px)); max-height: min(720px, calc(100dvh - 32px)); border: 0; border-radius: 20px; background: #fff; color: #22344a; overflow: hidden; }
+.terms-dialog[open] { display: flex; flex-direction: column; }
+.terms-dialog::backdrop { background: #071428b3; }
+.terms-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; background: #226fb4; color: #fff; }
+.terms-head h3 { font-size: 1.35rem; font-weight: 800; }
+.terms-x { width: 44px; height: 44px; margin-inline-end: -10px; border-radius: 10px; font-size: 28px; line-height: 1; }
+.terms-x:hover { background: #1a5490; }
+.terms-body { padding: 20px 24px; overflow-y: auto; line-height: 1.75; }
+.terms-body h4 { color: #226fb4; font-weight: 800; margin-bottom: 6px; }
+.terms-body ol { list-style: decimal; padding-inline-start: 1.4rem; margin-bottom: 18px; }
+.terms-body li { padding-block: 3px; }
+.terms-foot { padding: 14px 24px; border-top: 1px solid #d9e5f1; }
+.terms-foot .btn-primary { width: 100%; }
+
 /* ── PROGRESS BAR ──────────────────────────────────────── */
 .progress-step {
   width: 44px;

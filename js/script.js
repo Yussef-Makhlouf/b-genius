@@ -21,13 +21,13 @@ const i18n = {
     about_years: 'Years of Experience', about_award: 'Award-Winning Programs',
     val1_t: 'Positive Education', val1_d: 'Strength-based approach',
     val2_t: 'Emotional Growth', val2_d: 'EQ development focus',
-    val3_t: 'Confidence Building', val3_d: 'Empowering every individuals ',
+    val3_t: 'Confidence Building', val3_d: 'Empowering every individual',
     val4_t: 'Family Partnership', val4_d: 'Parents as co-creators',
     val5_t: 'Interactive Learning', val5_d: 'Hands-on activities',
     val6_t: 'Creative Expression', val6_d: 'Arts & communication',
     prog_label: '✦ Our Programs',
     prog_h2a: 'Programs Designed for', prog_h2b: 'Every Stage of Growth',
-    prog_sub: 'Eight specialized programs crafted by individuals  development experts to nurture the whole individuals  — mind, heart, and character.',
+    prog_sub: 'Eight specialized programs crafted by individual development experts to nurture the whole individual — mind, heart, and character.',
     price_label: '✦ Investment Plans',
     price_h2a: 'Choose Your', price_h2b: 'Growth Journey',
     price_sub: 'Flexible packages designed to fit every family\'s needs and goals.',
@@ -70,17 +70,16 @@ const i18n = {
     day_sat: 'Sat', day_sun: 'Sun', day_mon: 'Mon', day_tue: 'Tue', day_wed: 'Wed', day_thu: 'Thu',
     confirm_title: 'Ready to Submit!',
     confirm_sub: 'Please review and submit your registration. Our team will contact you within 24 hours.',
-    terms_text: 'I agree to the Terms & Conditions and Privacy Policy of B-Genius Center. I confirm that all information provided is accurate.',
     submit_btn: 'Submit Registration',
     success_title: 'Registration Successful!',
-    success_sub: 'Thank you for joining B-Genius Center. Our team will reach out to you within 24 hours to confirm your child\'s enrollment.',
+    success_sub: 'Thank you for joining B-Genius Center. Our team will reach out to you within 24 hours to confirm the registration.',
     success_btn: 'Explore Programs',
     btn_back: 'Back', btn_next: 'Continue',
     cta_label: '✦ Take the First Step',
     cta_h2a: 'Let\'s Build Their', cta_h2b: 'Future Together.',
     cta_sub: 'One free consultation. Infinite possibilities. Book today and discover which program is the perfect fit for your child.',
     cta_btn1: 'Book Free Consultation', cta_btn2: 'View All Programs',
-    cta_stat1: 'individuals  Transformed', cta_stat2: 'Expert Programs', cta_stat3: 'Parent Satisfaction',     cta_stat4: 'Years of Excellence',
+    cta_stat1: 'Individuals Transformed', cta_stat2: 'Expert Programs', cta_stat3: 'Parent Satisfaction',     cta_stat4: 'Years of Excellence',
     f_fullname: 'Full Name', ph_fullname: 'Member\'s full name',
     f_gender: 'Gender', sel_gender: 'Select gender', opt_male: 'Male', opt_female: 'Female',
     f_dob: 'Date of Birth',
@@ -89,7 +88,7 @@ const i18n = {
     ph_summer: 'Summer camp', ph_individual: 'Individual development sessions ',
     ph_workshops: 'Workshops', ph_english: 'Language and communication skills programs',
     f_message: 'Message', ph_message_ph: 'Write your message here...',
-    terms_text: 'I agree to the Terms & Conditions and Privacy Policy of B-Genius Center. I confirm that all information provided is accurate.',
+    terms_pre: 'I agree to the', terms_link: 'Terms & Conditions', terms_post: 'of B-Genius Center, and I confirm that all information provided is accurate.', terms_accept: 'I agree', terms_close: 'Close', success_again: 'Submit Another Registration',
     submit_btn: 'Submit Registration',
     err_required_fullname: 'Full name is required.',
     err_required_gender: 'Please select your gender.',
@@ -116,7 +115,7 @@ const i18n = {
     gallery_img3: 'Welcoming reception and team',
     gallery_img3_alt: 'Friendly reception area',
     gallery_img4: 'Positive moments every day',
-    gallery_img4_alt: 'individuals  enjoying a program',
+    gallery_img4_alt: 'Individuals enjoying a program',
 
     footer_programs: 'Programs',
     footer_desc: 'Empowering individuals to discover their potential through interactive, enriching, and emotionally intelligent skill-development experiences within a modern training, educational, and recreational environment.',
@@ -129,7 +128,7 @@ const i18n = {
     footer_cta_label: 'Ready to start?',
   },
   ar: {
-    brand: 'بي جينيس', brand_sub: 'أكاديمية',
+    brand: 'بي جينيس', brand_sub: 'مركز',
     nav_home: 'الرئيسية', nav_about: 'من نحن', nav_programs: 'البرامج',
     nav_packages: 'الباقات', nav_testimonials: 'آراء الأهالي',
     nav_contact: 'تواصل معنا', nav_cta: 'احجز جلسة مجانية',
@@ -196,17 +195,16 @@ const i18n = {
     day_sat: 'السبت', day_sun: 'الأحد', day_mon: 'الاثنين', day_tue: 'الثلاثاء', day_wed: 'الأربعاء', day_thu: 'الخميس',
     confirm_title: 'جاهز للإرسال!',
     confirm_sub: 'يرجى المراجعة وإرسال طلب التسجيل. سيتواصل معك فريقنا خلال 24 ساعة.',
-    terms_text: 'أوافق على الشروط والأحكام وسياسة الخصوصية لأكاديمية بي جينيس. أؤكد أن جميع المعلومات المقدمة دقيقة.',
     submit_btn: 'إرسال طلب التسجيل',
     success_title: 'تم التسجيل بنجاح!',
-    success_sub: 'شكراً لانضمامك إلى أكاديمية بي جينيس. سيتواصل معك فريقنا خلال 24 ساعة لتأكيد تسجيل الأفرادك.',
+    success_sub: 'شكراً لانضمامك إلى مركز بي جينيس. سيتواصل معك فريقنا خلال 24 ساعة لتأكيد التسجيل.',
     success_btn: 'استكشف البرامج',
     btn_back: 'رجوع', btn_next: 'متابعة',
     cta_label: '✦ ابدأ الخطوة الأولى',
     cta_h2a: 'لنبني مستقبلهم', cta_h2b: 'معاً.',
-    cta_sub: 'استشارة مجانية واحدة. إمكانات لا حدود لها. احجز اليوم واكتشف البرنامج المثالي لالأفرادك.',
+    cta_sub: 'استشارة مجانية واحدة. إمكانات لا حدود لها. احجز اليوم واكتشف البرنامج المثالي لطفلك.',
     cta_btn1: 'احجز استشارة مجانية', cta_btn2: 'عرض جميع البرامج',
-    cta_stat1: 'الأفراد تحوّل', cta_stat2: 'برنامج متخصص', cta_stat3: 'رضا الأهالي',     cta_stat4: 'سنوات التميّز',
+    cta_stat1: 'أفراد تغيّرت حياتهم', cta_stat2: 'برنامج متخصص', cta_stat3: 'رضا الأهالي',     cta_stat4: 'سنوات التميّز',
     f_fullname: 'الاسم الكامل', ph_fullname: 'اسم العضو كاملاً',
     f_gender: 'الجنس', sel_gender: 'اختر الجنس', opt_male: 'ذكر', opt_female: 'أنثى', opt_other: 'أخرى',
     f_dob: 'تاريخ الميلاد',
@@ -215,7 +213,7 @@ const i18n = {
     ph_summer: 'مخيم صيفي', ph_individual: 'جلسات تطوير فردية',
     ph_workshops: 'ورش عمل', ph_english: ' برامج مهارات اللغة والتواصل',
     f_message: 'الرسالة', ph_message_ph: 'اكتب رسالتك هنا...',
-    terms_text: 'أوافق على الشروط والأحكام وسياسة الخصوصية لأكاديمية بي جينيس. أؤكد أن جميع المعلومات المقدمة دقيقة.',
+    terms_pre: 'أوافق على', terms_link: 'الشروط والأحكام', terms_post: 'الخاصة بمركز بي جينيس، وأؤكد أن جميع المعلومات المقدمة دقيقة.', terms_accept: 'أوافق', terms_close: 'إغلاق', success_again: 'إرسال تسجيل آخر',
     submit_btn: 'إرسال طلب التسجيل',
     err_required_fullname: 'يرجى إدخال الاسم الكامل.',
     err_required_gender: 'يرجى اختيار الجنس.',
@@ -247,7 +245,7 @@ const i18n = {
     footer_programs: 'البرامج',
     footer_desc: 'نمكّن الأفراد من اكتشاف إمكاناتهم من خلال تجارب تطوير مهارات تفاعلية وغنية وذكية عاطفياً ضمن بيئة تدريبية وتعليمية وترفيهية حديثة.',
     footer_addr: 'الكويت - حولي - بلوك ١٢، شارع بيروت، برج النجرة، الطابق الرابع ', footer_hours: 'الأحد–الخميس: 9 صباحاً – 8 مساءً',
-    footer_copy: '© 2026 أكاديمية بي جينيس. جميع الحقوق محفوظة.',
+    footer_copy: '© 2026 مركز بي جينيس. جميع الحقوق محفوظة.',
     footer_slogan: 'تصرّف لتؤثّر — نبني قادة المستقبل اليوم',
     review_student: 'الطالب', review_parent: 'ولي الأمر', review_program: 'البرنامج',
     footer_social_insta: 'إنستغرام', footer_social_wa: 'واتساب', footer_social_x: 'إكس', footer_social_tiktok: 'تيك توك',
@@ -256,9 +254,8 @@ const i18n = {
   }
 };
 
-const API_ENDPOINT = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost'
-  ? 'http://localhost:3000/api/register'
-  : '/api/register';
+// Live Server (port 5501) has no API, so it talks to the local Express server.
+const API_ENDPOINT = window.location.port === '5501' ? 'http://localhost:3000/api/register' : '/api/register';
 let currentLang = localStorage.getItem('bgenius_lang') || 'en';
 let galleryIndex = 0;
 
@@ -298,6 +295,11 @@ function setLang(lang) {
     if (t[key] !== undefined) el.setAttribute('placeholder', t[key]);
   });
 
+  document.querySelectorAll('[data-i18n-label]').forEach(el => {
+    const key = el.getAttribute('data-i18n-label');
+    if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+  });
+
   document.querySelectorAll('[data-i18n-alt]').forEach(el => {
     const key = el.getAttribute('data-i18n-alt');
     if (t[key] !== undefined) el.setAttribute('alt', t[key]);
@@ -305,10 +307,10 @@ function setLang(lang) {
 
   // Re-render dynamic components
   renderPrograms();
-  renderPricing();
-  renderTestimonials();
   renderDaysCheckboxes();
   renderFooterPrograms();
+  renderTerms();
+  clearValidation(); // messages on screen are in the previous language
   updateStepUI();
 }
 
@@ -530,7 +532,7 @@ function initGallery() {
   const dots = document.querySelectorAll('.gallery-dot');
   if (!track || !dots.length) return;
 
-  const cards = Array.from(track.individuals );
+  const cards = Array.from(track.children);
   const scrollArea = track;
 
   const clampIndex = (index) => Math.max(0, Math.min(cards.length - 1, index));
@@ -543,8 +545,11 @@ function initGallery() {
     const target = cards[clamped];
     if (target) {
       galleryIndex = clamped;
-      const left = target.offsetLeft;
-      scrollArea.scrollTo({ left, behavior: 'smooth' });
+      // Measured from where the card is now, so it works in both directions.
+      const card = target.getBoundingClientRect();
+      const area = scrollArea.getBoundingClientRect();
+      const offset = (card.left + card.width / 2) - (area.left + area.width / 2);
+      scrollArea.scrollTo({ left: scrollArea.scrollLeft + offset, behavior: 'smooth' });
       updateDots(galleryIndex);
     }
   };
@@ -619,6 +624,68 @@ function initGallery() {
   dots.forEach((dot, index) => dot.addEventListener('click', () => scrollToIndex(index)));
   window.addEventListener('resize', () => scrollToIndex(galleryIndex));
   scrollToIndex(0);
+}
+
+/* ────────────────────────────────────────────────
+   TERMS & CONDITIONS (source: b_genius_knowledge_base.md)
+──────────────────────────────────────────────── */
+const termsContent = {
+  en: [
+    ['Program Terms', [
+      'Parents are committed to attending the sessions based on the specified schedule.',
+      'No child may be transferred between sessions without consulting the center\'s administration.',
+      'Absence without prior notification leads to deduction of the session from the package.',
+      'The center has the right to modify session times based on operational needs.',
+      'No refunds for sessions if absence exceeds 7 days without a valid excuse supported by official documentation.',
+    ]],
+    ['Financial Terms', [
+      'Registration and monthly fees are paid in advance.',
+      'No session refunds after program start (except for documented medical reasons).',
+      'Fees must be paid within the specified deadlines.',
+      'The center reserves the right to suspend the child\'s participation in case of outstanding fees.',
+      'The center reserves the right to change fees by notifying parents in advance.',
+    ]],
+    ['General Terms', [
+      'The center is not responsible for lost or damaged personal belongings.',
+      'Parents must be available on the phone during session times.',
+    ]],
+  ],
+  ar: [
+    ['شروط البرامج', [
+      'يلتزم أولياء الأمور بحضور الجلسات حسب الجدول المحدد.',
+      'لا يجوز نقل الطفل بين الجلسات دون الرجوع إلى إدارة المركز.',
+      'الغياب دون إشعار مسبق يؤدي إلى خصم الجلسة من الباقة.',
+      'يحق للمركز تعديل مواعيد الجلسات حسب الحاجة التشغيلية.',
+      'لا تُسترد قيمة الجلسات إذا تجاوز الغياب 7 أيام دون عذر مقبول مدعوم بمستندات رسمية.',
+    ]],
+    ['الشروط المالية', [
+      'تُدفع رسوم التسجيل والرسوم الشهرية مقدماً.',
+      'لا تُسترد قيمة الجلسات بعد بدء البرنامج (إلا لأسباب طبية موثقة).',
+      'يجب سداد الرسوم ضمن المواعيد المحددة.',
+      'يحق للمركز إيقاف مشاركة الطفل في حال وجود رسوم مستحقة.',
+      'يحق للمركز تغيير الرسوم مع إشعار أولياء الأمور مسبقاً.',
+    ]],
+    ['شروط عامة', [
+      'المركز غير مسؤول عن فقدان أو تلف المتعلقات الشخصية.',
+      'يجب أن يكون ولي الأمر متاحاً على الهاتف خلال أوقات الجلسات.',
+    ]],
+  ],
+};
+
+function renderTerms() {
+  const el = document.getElementById('terms-body');
+  if (el) el.innerHTML = termsContent[currentLang].map(([title, items]) => `<h4>${title}</h4><ol>${items.map(i => `<li>${i}</li>`).join('')}</ol>`).join('');
+}
+
+function openTerms() {
+  document.getElementById('terms-dialog').showModal();
+  document.getElementById('terms-body').scrollTop = 0;
+}
+
+function closeTerms(accept) {
+  document.getElementById('terms-dialog').close();
+  const terms = document.getElementById('terms');
+  if (accept && !terms.checked) terms.click();
 }
 
 /* ────────────────────────────────────────────────
@@ -914,7 +981,11 @@ async function submitForm() {
     interests: Array.from(interestedOptions).map(input => input.value),
     message: message?.value.trim() || '',
     terms: true,
+    lang: currentLang,
   };
+
+  const submitBtn = document.getElementById('submit-btn');
+  if (submitBtn) submitBtn.disabled = true;
 
   try {
     const response = await fetch(API_ENDPOINT, {
@@ -947,6 +1018,8 @@ async function submitForm() {
     if (pendingToast) pendingToast.remove();
     showToast(error.message || t.err_submission_failed, 'error');
     console.error('Registration error:', error);
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
   }
 }
 
